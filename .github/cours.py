@@ -5,7 +5,11 @@ q = urllib.request.Request("https://www.westmetall.com/en/markdaten.php", header
 t = urllib.request.urlopen(q, timeout=60).read().decode("utf-8", "replace")
 t = re.sub(r"(?s)<(script|style).*?</\1>", " ", t)
 t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
-t = t[t.index("Official Prices"):]
+m = re.search(r"(?i)copper", t)
+if not m:
+    raise SystemExit("page inattendue : " + t[:600])
+t = t[max(0, m.start() - 400):]
+print(t[:3000])
 
 
 def nombre(motif, mini, maxi):
