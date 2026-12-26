@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Fonderie Auvergnate</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#1d1f21);--ink:light-dark(#23262a,#eceae5);--l:light-dark(#b9b4a9,#565b60)}*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 Mulish,system-ui,sans-serif;padding:20px}
+form{width:min(360px,100%)}svg{width:64px;height:64px;fill:#a51f2d}h1{font:400 32px/1.1 Marcellus,Georgia,serif;margin:14px 0 18px}label{display:block;font-weight:600;margin-bottom:6px}input,button{width:100%;min-height:48px;border-radius:6px;font:inherit}input{border:1px solid var(--l);background:transparent;color:inherit;padding:0 14px}button{margin-top:12px;border:0;background:#a51f2d;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.6}p{min-height:24px;margin:10px 0 0}:focus-visible{outline:3px solid #a51f2d;outline-offset:3px}</style></head>
+<body><form id="f" hidden><svg viewBox="150 49 652 654" role="img" aria-label="FA"><path fill-rule="evenodd" d="M725 49L651 63L409 69L282 77L231 78L165 74L158 77L171 265L175 448L170 544L150 675L153 678L292 679L295 671L288 645L284 589L276 542L283 534L307 532L397 532L410 537L409 547L356 650L355 658L366 665L456 697L462 696L465 691L473 630L491 549L495 540L504 536L542 537L596 532L629 532L637 535L644 549L654 587L666 690L670 701L686 699L801 655L799 645L763 591L723 511L688 417L656 345L636 273L608 209L602 204L568 215L533 205L524 209L505 261L471 387L448 451L442 458L279 461L272 454L273 355L269 278L275 181L281 161L373 152L561 156L721 188L724 184L724 124L730 71L729 54ZM563 341L569 347L581 386L608 451L608 460L601 464L534 458L523 451L550 363L558 345Z"/></svg><h1>Les figurines</h1><label for="p">Mot de passe</label><input id="p" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="none" required><button id="b">Entrer</button><p id="e" role="status"></p></form>
+<script>(()=>{const C={"sel": "oml7Kmmr90xKJA/lWTjF3A==", "tours": 4000000, "cle": "xEhdTL6JLLQMB0wqJF8/HM+UGFY0lnfrltW0Ed3fAF/gWdk0z0AFnnbMrzdSaIMHPkjrRDLRBqirZ9Qz"},$=i=>document.getElementById(i),b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),txt=new TextEncoder(),S=crypto.subtle;
+const ouvre=(k,b)=>S.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12)).then(x=>new Uint8Array(x));
+const gonfle=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+async function entre(m){const k=await S.importKey('raw',m,'AES-GCM',false,['decrypt']);
+ const lire=async(p,suivi)=>{const j=new Uint8Array(m.length+txt.encode(p).length);j.set(m);j.set(txt.encode(p),m.length);const h=[...new Uint8Array(await S.digest('SHA-256',j))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const r=await fetch('d/'+h+'.bin',p==='page'?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);const tot=+r.headers.get('content-length')||3e6,rd=r.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;L.push(value);n+=value.length;suivi?.(Math.min(1,n/tot))}
+  return gonfle(await ouvre(k,new Uint8Array(await new Blob(L).arrayBuffer())))};
+ const page=new TextDecoder().decode(await lire('page')),i=page.indexOf('\n'),D=JSON.parse(page.slice(0,i));
+ const fichier=async p=>{const u=await lire(p),d=new DataView(u.buffer),nv=d.getUint32(0,true),nf=d.getUint32(4,true);
+  const plan=(o,n,w)=>{const a=new Int32Array(n);for(let q=0;q<n;q++){const z=u[o+q]|u[o+n+q]<<8|u[o+2*n+q]<<16|(w>3?u[o+3*n+q]<<24:0);a[q]=z>>>1^-(z&1)}return a},V=plan(8,3*nv,4),F=plan(8+12*nv,3*nf,3),I=new Int32Array(3*nv),P=new Float32Array(I.buffer);
+  for(let c=0;c<3;c++){let s=0;for(let q=0;q<nv;q++){s=s+V[c*nv+q]|0;I[3*q+c]=s}}
+  const B=new DataView(new ArrayBuffer(84+50*nf));B.setUint32(80,nf,true);let s=0,o=84;const T=[0,0,0];
+  for(let t=0;t<nf;t++,o+=50){for(let c=0;c<3;c++){s+=F[3*t+c];T[c]=3*s}const[a,b,c]=T,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1;
+   B.setFloat32(o,nx/l,true);B.setFloat32(o+4,ny/l,true);B.setFloat32(o+8,nz/l,true);for(let q=0;q<3;q++)for(let e=0;e<3;e++)B.setFloat32(o+12+12*q+4*e,P[T[q]+e],true)}
+  return new Blob([B.buffer],{type:'model/stl'})};
+ window.FA={img:D.img,stl:D.stl,fichier,reponse:async(p,s)=>new Response(await lire(p,s))};
+ document.open();document.write(page.slice(i+1));document.close()}
+const montre=()=>{$('f').hidden=false;$('p').focus()};
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('e').textContent='Vérification…';let m;
+ try{const q=await S.importKey('raw',txt.encode($('p').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']),k=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(C.sel),iterations:C.tours},q,{name:'AES-GCM',length:256},false,['decrypt']);m=await ouvre(k,b64(C.cle))}
+ catch{$('e').textContent='Mot de passe incorrect.';$('b').disabled=false;$('p').select();return}
+ $('e').textContent='Ouverture…';try{localStorage.setItem('fa-cle',btoa(String.fromCharCode(...m)))}catch{}
+ try{await entre(m)}catch{$('e').textContent='Connexion impossible. Réessaie.';$('b').disabled=false}};
+let g;try{g=localStorage.getItem('fa-cle')}catch{}
+if(g)entre(b64(g)).catch(x=>{montre();$('e').textContent='Connexion impossible, ou accès renouvelé. Saisis le mot de passe.'});else montre()})()</script></body></html>
